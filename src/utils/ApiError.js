@@ -1,0 +1,14 @@
+// src/utils/ApiError.js
+// Custom error class for controlled error handling
+
+class ApiError extends Error {
+  constructor(statusCode, message, errors = []) {
+    super(message);
+    this.statusCode = statusCode;
+    this.errors = errors;
+    this.isOperational = true; // Helps distinguish expected vs. unexpected errors
+    Error.captureStackTrace(this, this.constructor);
+  }
+}
+
+module.exports = ApiError;
